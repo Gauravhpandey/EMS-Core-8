@@ -1,16 +1,18 @@
-using EMS.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using EMS.Application.Departments.Interfaces;
+using EMS.Application.Departments.Services;
+using EMS.Application;
+using EMS.Infrastructure;
+using EMS.Infrastructure;
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
 builder.Services.AddControllersWithViews();
-var connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException(
-        "Connection string 'DefaultConnection' was not found.");
+// Add services to the container.
+builder.Services.AddInfrastructure(builder.Configuration);
 
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
+
+builder.Services.AddControllersWithViews();
+
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
